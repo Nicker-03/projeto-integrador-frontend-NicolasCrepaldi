@@ -71,15 +71,15 @@ Como o projeto não usa frameworks nem dependências externas, basta abrir local
 | Aula 03 | Formulário com `<fieldset>`, `<legend>`, labels associados, `required`, `pattern` e `min`/`max` | `index.html` | Linhas 278–374 (`#form-encomenda`, `pattern` na linha 313, `min`/`max` nas linhas 340–341) |
 | Aula 04 | `<video>` e `<audio>` com `controls`, 2 `<source>`, `poster`, `<track>` em `.vtt` e comentário sobre `preload` | `index.html` / `assets/media/legendas.vtt` | `index.html` linhas 217–240; `legendas.vtt` linhas 1–16 |
 | Aula 05 | SVG inline com `viewBox`, `role="img"`, `<title>` e `aria-label` | `index.html` | Linhas 16–22 |
-| Aula 05 | Canvas 2D animado com texto de fallback, `clearRect()` e `requestAnimationFrame()` | `index.html` / `js/script.js` | `index.html` linhas 249–251; `js/script.js` linhas 529–630 (`inicializarCanvasAfinador`) |
+| Aula 05 | Canvas 2D animado com texto de fallback, `clearRect()` e `requestAnimationFrame()` | `index.html` / `js/script.js` | `index.html` linhas 249–251; `js/script.js` linhas 501–598 (`inicializarCanvasAfinador`) |
 | Aula 06 | `reset.css` com `box-sizing: border-box` e reset de margens | `css/reset.css` | Linhas 2–17 |
-| Aula 06 | Variáveis `:root`, fontes em `rem` comentadas, Box Model, classes, IDs, combinador `>` comentado e links LoVe/HAte | `css/style.css` | Linhas 5–26 (`:root`), 28–33 (`rem`), 54–70 (links), 150 e 508 (`>`), 301 (`#hero`), 408 (`#catalogo-instrumentos`) |
-| Aulas 07 e 08 | Navbar Flexbox com `.ativo`, dropdown `:hover`, `position: sticky` comentado e menu hambúrguer | `index.html` / `css/style.css` | `index.html` linhas 29–51; `css/style.css` linhas 85–234 e 906–941 |
-| Aulas 07 e 08 | Grade CSS Grid (`auto-fit, minmax(260px, 1fr)`), pseudo-classes estruturais, transições em `transform`/`opacity` e responsividade | `css/style.css` | Linhas 241–256 e 484 (transições), 471–475 (Grid), 154, 345, 491, 657 (pseudo-classes), 898–965 (`@media`) |
-| Aula 09 | Cabeçalho com pseudocódigo e teste de mesa, array `const`, `if/else if/else` com `===`, `switch`, `for...of` e `while` | `js/script.js` | Linhas 1–33 (comentário/teste de mesa), 39–113 (`INSTRUMENTOS`), 141–204 (estruturas de controle) |
-| Aulas 10 e 11 | Funções puras com `return`, parâmetro padrão, formatação BRL e imutabilidade | `js/script.js` | Linhas 127–138 (`formatarMoedaBRL`, `calcularPrecoPix`) e 207–236 (`obterInstrumentosFiltrados`) |
-| Aula 11 | `filter`, `map`, `reduce`, DOM seguro com `createElement`, `textContent`, `replaceChildren` e `classList.add()` | `js/script.js` | Linhas 210 (`filter`), 242–331 (`criarCardInstrumento`), 333–376 (`renderizarCatalogo`) |
-| Aula 12 | Controle com estado (`aria-pressed`), delegação de eventos (`closest` + `dataset`), busca em tempo real, resumo `aria-live="polite"` e sem `innerHTML` | `js/script.js` | Linhas 382–474 (`inicializarEventosCatalogo`), 356–360 (`#resumo-catalogo`), 636–682 (`inicializarFormularioEncomenda`) |
+| Aula 06 | Variáveis `:root`, fontes em `rem` comentadas, Box Model, classes, IDs, combinador `>` comentado e links LoVe/HAte | `css/style.css` | Linhas 1–22 (`:root`), 24–28 (`rem`), 46–62 (links), 135 e 484 (`>`), 279 (`#hero`), 384 (`#catalogo-instrumentos`) |
+| Aulas 07 e 08 | Navbar Flexbox com `.ativo`, dropdown `:hover`, `position: sticky` comentado e menu hambúrguer | `index.html` / `css/style.css` | `index.html` linhas 29–51; `css/style.css` linhas 73–218 e 872–907 |
+| Aulas 07 e 08 | Grade CSS Grid (`auto-fit, minmax(260px, 1fr)`), pseudo-classes estruturais, transições em `transform`/`opacity` e responsividade | `css/style.css` | Linhas 222–237 e 460 (transições), 447–451 (Grid), 139, 323, 467, 631 (pseudo-classes), 864–931 (`@media`) |
+| Aula 09 | Cabeçalho com pseudocódigo e teste de mesa, array `const`, `if/else if/else` com `===`, `switch`, `for...of` e `while` | `js/script.js` | Linhas 1–22 (comentário/teste de mesa), 27–101 (`INSTRUMENTOS`), 125–184 (estruturas de controle) |
+| Aulas 10 e 11 | Funções puras com `return`, parâmetro padrão, formatação BRL e imutabilidade | `js/script.js` | Linhas 113–123 (`formatarMoedaBRL`, `calcularPrecoPix`) e 187–215 (`obterInstrumentosFiltrados`) |
+| Aula 11 | `filter`, `map`, `reduce`, DOM seguro com `createElement`, `textContent`, `replaceChildren` e `classList.add()` | `js/script.js` | Linhas 190 (`filter`), 220–309 (`criarCardInstrumento`), 311–352 (`renderizarCatalogo`) |
+| Aula 12 | Controle com estado (`aria-pressed`), delegação de eventos (`closest` + `dataset`), busca em tempo real, resumo `aria-live="polite"` e sem `innerHTML` | `js/script.js` | Linhas 356–448 (`inicializarEventosCatalogo`), 333–337 (`#resumo-catalogo`), 602–648 (`inicializarFormularioEncomenda`) |
 
 ## Identificação do Autor
 

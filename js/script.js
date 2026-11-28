@@ -1,41 +1,29 @@
 /*
- * ============================================================================
- * PROJETO INTEGRADOR FRONT-END - ACORDES & CORDAS
- * Aluno: Nicolas Crepaldi | RGM: 47590459 | Engenharia de Software 2026.2
- * ============================================================================
- * TEMA: Catálogo interativo, orçamento e afinador visual de loja de instrumentos.
- * ENTRADA: Termo digitado na busca, seleção de categoria/ordenação, clique no
- *          botão de ofertas, interações nos cards e dados do formulário.
- * PROCESSAMENTO: Filtragem imutável da lista de instrumentos, cálculo de desconto
- *                no PIX e parcelas sem juros, classificação de estoque e soma de
- *                totais com map, filter e reduce.
- * SAÍDA ESPERADA: Renderização segura dos cards no DOM (via createElement e
- *                 textContent), resumo atualizado com aria-live, gráfico de onda
- *                 em Canvas 2D e confirmação validada de encomenda.
- *
- * PSEUDOCÓDIGO:
- * 1. Definir lista constante de instrumentos e objeto de estado inicial da página.
- * 2. Ler filtros ativos (texto da busca, categoria escolhida, ordem e modo oferta).
- * 3. Filtrar e ordenar os instrumentos sem alterar o array original de dados.
- * 4. Para cada instrumento filtrado, calcular valor no PIX, parcelas e status de estoque.
- * 5. Construir os elementos HTML de cada card usando createElement e textContent.
- * 6. Calcular quantidade de itens e valor total visível com reduce e atualizar resumo.
- * 7. Escutar eventos de filtro, delegação de clique na grade, formulário e Canvas 2D.
- *
- * TESTE DE MESA (3 primeiras voltas do processamento sobre INSTRUMENTOS sem filtro):
- * +-------+--------------------------------------+-----------+----------+----------------+------------------+
- * | Volta | Instrumento                          | Categoria | Estoque  | Acum. Unidades | Soma Preços (R$) |
- * +-------+--------------------------------------+-----------+----------+----------------+------------------+
- * |   1   | Violão Eletroacústico Takamine GD11  | cordas    | 6 (OK)   |       6        |     1890.00      |
- * |   2   | Guitarra Tagima TG-530 Stratocaster  | cordas    | 8 (OK)   |      14        |     3040.00      |
- * |   3   | Contrabaixo Yamaha TRBX174           | cordas    | 2 (Baixo)|      16        |     5230.00      |
- * +-------+--------------------------------------+-----------+----------+----------------+------------------+
- * ============================================================================
- */
+  Projeto Integrador Front-end - Acordes & Cordas
+  Nicolas Crepaldi | RGM: 47590459 | Engenharia de Software 2026.2
+
+  Tema: Catálogo e orçamento de loja de instrumentos musicais.
+  Entrada: Busca por texto, filtro de categoria/ordem, botão de ofertas, cliques nos cards e formulário.
+  Processamento: Filtrar instrumentos sem alterar a lista original, calcular PIX/parcelas, classificar estoque e somar totais.
+  Saída esperada: Cards montados no DOM com textContent, resumo atualizado, onda no Canvas 2D e retorno do formulário.
+
+  Pseudocódigo:
+  1. Guardar a lista fixa de instrumentos e o estado atual dos filtros.
+  2. Ler busca, categoria, ordenação e filtro de ofertas.
+  3. Filtrar e ordenar uma cópia da lista de instrumentos.
+  4. Calcular preço no PIX, parcelas sem juros e situação do estoque.
+  5. Criar os cards via createElement/textContent e inserir com replaceChildren.
+  6. Somar unidades e preços com reduce para atualizar o resumo da página.
+
+  Teste de mesa (3 primeiras voltas no catálogo sem filtro):
+  Volta 1 | Violão Takamine GD11  | cordas | estoque 6 | acum. unid: 6  | soma: R$ 1890,00
+  Volta 2 | Guitarra Tagima TG530 | cordas | estoque 8 | acum. unid: 14 | soma: R$ 3040,00
+  Volta 3 | Baixo Yamaha TRBX174  | cordas | estoque 2 | acum. unid: 16 | soma: R$ 5230,00
+*/
 
 'use strict';
 
-/* Base de dados imutável com 6 instrumentos musicais */
+// Lista fixa de instrumentos da loja
 const INSTRUMENTOS = Object.freeze([
     Object.freeze({
         id: 1,
@@ -111,7 +99,7 @@ const INSTRUMENTOS = Object.freeze([
     })
 ]);
 
-/* Estado central reativo da interface */
+// Estado atual dos filtros e seleções
 const estadoLoja = {
     termoBusca: '',
     categoria: 'todos',
@@ -120,9 +108,7 @@ const estadoLoja = {
     idsInteresse: []
 };
 
-/* ============================================================================
-   1. FUNÇÕES PURAS DE CÁLCULO, CLASSIFICAÇÃO E FORMATAÇÃO (Aulas 09, 10 e 11)
-   ============================================================================ */
+// Funções de formatação, cálculo e classificação
 
 function formatarMoedaBRL(valor) {
     return valor.toLocaleString('pt-BR', {
@@ -131,13 +117,11 @@ function formatarMoedaBRL(valor) {
     });
 }
 
-/* Função pura de cálculo com parâmetro padrão (8% de desconto para pagamento via PIX) */
 function calcularPrecoPix(precoTabela, percentualDesconto = 0.08) {
     const valorFinal = precoTabela * (1 - percentualDesconto);
     return Number(valorFinal.toFixed(2));
 }
 
-/* Uso de laço while com condição dinamicamente atualizada e parâmetros padrão */
 function calcularParcelamentoSemJuros(precoTabela, maxParcelas = 10, parcelaMinima = 150) {
     let numeroParcelas = 1;
     let tentativa = 1;
@@ -156,7 +140,6 @@ function calcularParcelamentoSemJuros(precoTabela, maxParcelas = 10, parcelaMini
     };
 }
 
-/* Cadeia if / else if / else com 3 faixas de classificação e comparação estrita === */
 function classificarDisponibilidadeEstoque(quantidade) {
     if (quantidade === 0) {
         return {
@@ -176,7 +159,6 @@ function classificarDisponibilidadeEstoque(quantidade) {
     }
 }
 
-/* Instrução switch completa com break em todos os casos e default */
 function obterRotuloCategoria(codigoCategoria) {
     switch (codigoCategoria) {
         case 'cordas':
@@ -190,7 +172,6 @@ function obterRotuloCategoria(codigoCategoria) {
     }
 }
 
-/* Uso de laço for...of com contadores para levantar quantos itens em destaque estão visíveis */
 function contarDestaquesVisiveis(listaInstrumentos) {
     let totalDestaques = 0;
 
@@ -203,7 +184,6 @@ function contarDestaquesVisiveis(listaInstrumentos) {
     return totalDestaques;
 }
 
-/* Filtragem e ordenação imutáveis sem modificar o array INSTRUMENTOS original */
 function obterInstrumentosFiltrados(listaOriginal, estadoAtual) {
     const buscaNormalizada = estadoAtual.termoBusca.trim().toLowerCase();
 
@@ -235,9 +215,7 @@ function obterInstrumentosFiltrados(listaOriginal, estadoAtual) {
     return copiaOrdenada;
 }
 
-/* ============================================================================
-   2. CRIAÇÃO SEGURA DE ELEMENTOS DOM E RENDERIZAÇÃO (Aulas 11 e 12)
-   ============================================================================ */
+// Montagem dos cards e atualização do catálogo no DOM
 
 function criarCardInstrumento(instrumento, marcadoComoInteresse) {
     const artigo = document.createElement('article');
@@ -341,7 +319,6 @@ function renderizarCatalogo() {
 
     const listaVisivel = obterInstrumentosFiltrados(INSTRUMENTOS, estadoLoja);
 
-    /* Uso de reduce para consolidar unidades em estoque e valor somado dos itens exibidos */
     const totaisVisiveis = listaVisivel.reduce(
         (acumulador, item) => ({
             unidades: acumulador.unidades + item.estoque,
@@ -366,7 +343,6 @@ function renderizarCatalogo() {
         return;
     }
 
-    /* Uso de map para transformar os objetos de dados em nós DOM seguros */
     const elementosCards = listaVisivel.map((instrumento) => {
         const jaMarcado = estadoLoja.idsInteresse.includes(instrumento.id);
         return criarCardInstrumento(instrumento, jaMarcado);
@@ -375,9 +351,7 @@ function renderizarCatalogo() {
     gradeCatalogo.replaceChildren(...elementosCards);
 }
 
-/* ============================================================================
-   3. EVENTOS DO CATÁLOGO, DELEGAÇÃO E MENU RESPONSIVO (Aula 12)
-   ============================================================================ */
+// Eventos de busca, filtros, delegação nos cards e menu
 
 function inicializarEventosCatalogo() {
     const campoBusca = document.getElementById('campo-busca');
@@ -434,7 +408,7 @@ function inicializarEventosCatalogo() {
         });
     }
 
-    /* Delegação de eventos: um único ouvinte no contêiner pai da grade */
+    // Delegação de eventos no container da grade
     if (gradeCatalogo) {
         gradeCatalogo.addEventListener('click', (evento) => {
             const botaoClicado = evento.target.closest('button');
@@ -522,9 +496,7 @@ function inicializarNavegacaoMenu() {
     });
 }
 
-/* ============================================================================
-   4. AFINADOR VISUAL INTERATIVO EM CANVAS 2D (Aula 05)
-   ============================================================================ */
+// Afinador visual de ondas em Canvas 2D
 
 function inicializarCanvasAfinador() {
     const canvas = document.getElementById('canvas-afinador');
@@ -553,10 +525,8 @@ function inicializarCanvasAfinador() {
         const altura = canvas.height;
         const centroY = altura / 2;
 
-        /* Limpa integralmente o quadro anterior evitando sobreposição visual */
         ctx.clearRect(0, 0, largura, altura);
 
-        /* Grade de referência de fundo */
         ctx.strokeStyle = '#382f2a';
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -564,7 +534,6 @@ function inicializarCanvasAfinador() {
         ctx.lineTo(largura, centroY);
         ctx.stroke();
 
-        /* Onda senoidal proporcional à frequência da corda escolhida */
         const ciclosNaTela = estadoAfinador.frequencia / 42;
         const amplitude = 52;
 
@@ -586,7 +555,6 @@ function inicializarCanvasAfinador() {
         }
         ctx.stroke();
 
-        /* Legenda interna no canto do visor */
         ctx.fillStyle = '#f3eee8';
         ctx.font = '600 14px "Segoe UI", sans-serif';
         ctx.fillText(`${estadoAfinador.nota} — ${estadoAfinador.frequencia.toFixed(1)} Hz`, 14, 24);
@@ -629,9 +597,7 @@ function inicializarCanvasAfinador() {
     requestAnimationFrame(desenharOnda);
 }
 
-/* ============================================================================
-   5. VALIDAÇÃO E TRATAMENTO SEGURO DO FORMULÁRIO DE ENCOMENDA (Aula 03 / 12)
-   ============================================================================ */
+// Validação do formulário de encomenda
 
 function inicializarFormularioEncomenda() {
     const formulario = document.getElementById('form-encomenda');
@@ -663,7 +629,6 @@ function inicializarFormularioEncomenda() {
             textoPagamento = 'Cartão de crédito parcelado';
         }
 
-        /* Uso estrito de textContent para prevenir injeção de HTML/scripts (XSS) */
         paragrafoRetorno.className = 'retorno-formulario retorno-sucesso';
         paragrafoRetorno.textContent =
             `Solicitação registrada com sucesso, ${nome}! Recebemos seu interesse em ${quantidade} unidade(s) de "${instrumento}" (${textoPagamento}). Nossa equipe retornará por e-mail.`;
@@ -680,7 +645,7 @@ function inicializarFormularioEncomenda() {
     }
 }
 
-/* Inicialização da página */
+// Inicialização
 renderizarCatalogo();
 inicializarEventosCatalogo();
 inicializarNavegacaoMenu();
