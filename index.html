@@ -3,89 +3,395 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loja de Instrumentos Musicais</title>
+    <meta name="description" content="Acordes &amp; Cordas - Loja de instrumentos musicais com violões, guitarras, baixos, teclados, pianos digitais e baterias.">
+    <title>Acordes &amp; Cordas | Loja de Instrumentos Musicais</title>
+    <link rel="icon" href="assets/images/icone-loja.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header>
-        <h1>Loja de Instrumentos Musicais</h1>
+    <header class="cabecalho">
+        <div class="container cabecalho-interno">
+            <a href="#hero" class="marca-loja">
+                <svg class="logo-svg" viewBox="0 0 48 48" width="40" height="40" role="img" aria-label="Logotipo de violão da loja Acordes e Cordas">
+                    <title>Logotipo de violão da loja Acordes e Cordas</title>
+                    <circle cx="24" cy="24" r="22" fill="#3a2e28" stroke="#d4894a" stroke-width="2" />
+                    <path d="M31 11 L35 15 L26 24 C27.5 26.8 27 30.5 24.5 33 C21.5 36 16.5 36 13.5 33 C10.5 30 10.5 25 13.5 22 C16 19.5 19.7 19 22.5 20.5 L31 11 Z" fill="#d4894a" />
+                    <circle cx="19" cy="27.5" r="3.2" fill="#241c18" />
+                    <line x1="14.5" y1="31.5" x2="17.5" y2="34.5" stroke="#241c18" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <div class="marca-textos">
+                    <span class="subtitulo-topo">Instrumentos Musicais</span>
+                    <h1 class="titulo-loja">Acordes &amp; Cordas</h1>
+                </div>
+            </a>
+
+            <button type="button" class="btn-hamburguer" id="btn-menu-mobile" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+                <span class="linha-menu" aria-hidden="true"></span>
+                <span class="linha-menu" aria-hidden="true"></span>
+                <span class="linha-menu" aria-hidden="true"></span>
+            </button>
+
+            <nav class="navegacao-principal" aria-label="Navegação principal">
+                <ul class="menu-lista" id="menu-principal">
+                    <li><a href="#hero" class="nav-link ativo">Início</a></li>
+                    <li class="tem-submenu">
+                        <a href="#catalogo-instrumentos" class="nav-link">Catálogo</a>
+                        <ul class="submenu" aria-label="Categorias do catálogo">
+                            <li><a href="#catalogo-instrumentos" data-categoria-menu="todos">Todos os itens</a></li>
+                            <li><a href="#catalogo-instrumentos" data-categoria-menu="cordas">Cordas</a></li>
+                            <li><a href="#catalogo-instrumentos" data-categoria-menu="teclas">Teclas</a></li>
+                            <li><a href="#catalogo-instrumentos" data-categoria-menu="percussao">Percussão</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#especificacoes" class="nav-link">Garantia</a></li>
+                    <li><a href="#midia-afinador" class="nav-link">Demonstração</a></li>
+                    <li><a href="#contato-encomenda" class="nav-link">Encomendas</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
+
     <main>
-        <p>O site tem como objetivo apresentar instrumentos de musicais e acessórios de forma simples e organizada</p>
-        <section>
-            <h2>Produtos disponíveis</h2>
-            <ul>
-                <li>Violões</li>
-                <li>Guitarras</li>
-                <li>Teclados</li>
-                <li>Baterias</li>
-            </ul>
+        <section id="hero" class="secao-hero">
+            <div class="container hero-grade">
+                <div class="hero-conteudo">
+                    <h2>Instrumentos selecionados para estudo, ensaio e palco</h2>
+                    <p class="paragrafo-intro">
+                        A Acordes &amp; Cordas reúne instrumentos musicais e acessórios voltados tanto para quem está começando a estudar quanto para músicos que já tocam em bandas e eventos, priorizando modelos revisados, boa relação custo-benefício e orientação direta na escolha.
+                    </p>
+
+                    <h3 class="subtitulo-servicos">Departamentos e Serviços da Loja</h3>
+                    <ul class="lista-servicos">
+                        <li>Violões acústicos, eletroacústicos, guitarras e contrabaixos revisados</li>
+                        <li>Teclados arranjadores portáteis e pianos digitais com teclas pesadas</li>
+                        <li>Baterias acústicas completas e acessórios de percussão para estudo</li>
+                        <li>Regulagem básica de oitavas, ação de cordas e encomendas sob consulta</li>
+                    </ul>
+
+                    <div class="hero-acoes">
+                        <a href="#catalogo-instrumentos" class="btn-primario">Explorar instrumentos</a>
+                        <a href="#contato-encomenda" class="btn-secundario">Fazer uma encomenda</a>
+                    </div>
+                </div>
+
+                <figure class="hero-figura">
+                    <img
+                        src="assets/images/instrumentos/violao-takamine.jpg"
+                        alt="Violão eletroacústico Takamine em acabamento natural exposto no mostruário da loja"
+                        width="600"
+                        height="450"
+                    >
+                    <figcaption>Modelos de cordas, teclas e percussão conferidos antes do envio.</figcaption>
+                </figure>
+            </div>
         </section>
 
-            <section>
-                <h2>Alguns instrumentos</h2>
-                <table>
-                    <tr>
-                        <th>Instrumento</th>
-                        <th>Categoria</th>
-                    </tr>
-                    <tr>
-                        <td>Violão</td>
-                        <td>Cordas</td>
-                    </tr>
-                    <tr>
-                        <td>Teclado</td>
-                        <td>Teclas</td>
-                    </tr>
-                    <tr>
-                        <td>Bateria</td>
-                        <td>Percussão</td>
-                    </tr>
-                </table>
-            </section>
+        <section id="catalogo-instrumentos" class="secao-padrao">
+            <div class="container">
+                <div class="cabecalho-secao">
+                    <h2>Catálogo de Instrumentos</h2>
+                    <p>Utilize a busca ou os filtros abaixo para consultar preços à vista no PIX, parcelamento e disponibilidade no estoque.</p>
+                </div>
 
+                <div class="barra-controles" role="region" aria-label="Filtros do catálogo">
+                    <div class="grupo-filtro">
+                        <label for="campo-busca">Buscar instrumento:</label>
+                        <input
+                            type="search"
+                            id="campo-busca"
+                            name="busca"
+                            placeholder="Ex.: Takamine, Yamaha, Bateria..."
+                            autocomplete="off"
+                        >
+                    </div>
 
-    <h2>Saiba mais</h2>
-    <p>
-        Consulte informações sobre instrumentos musicais no
-        <a href="https://pt.wikipedia.org/wiki/Instrumento_musical"
-           target="_blank"
-           rel="noopener noreferrer">
-            Wikipedia
-        </a>.
-    </p>
+                    <div class="grupo-filtro">
+                        <label for="filtro-categoria">Categoria:</label>
+                        <select id="filtro-categoria" name="categoria">
+                            <option value="todos">Todas as categorias</option>
+                            <option value="cordas">Cordas</option>
+                            <option value="teclas">Teclas</option>
+                            <option value="percussao">Percussão</option>
+                        </select>
+                    </div>
 
-    <h2>Instrumentos musicais</h2>
-    <img src="assets/images/instrumentos.webp"
-         alt="Violão em uma loja de instrumentos musicais">
-         <section>
-            <h2>Tenho interesse em um instrumento</h2>
-            <form>
-                <fieldset>
-                    <legend>informações de interesse</legend>
-                <label for="nome">Nome:</label>
-                <input type="text" id="nome" name="nome" required>
-                <label for="email">E-mail</label>
-                <input type="email" id="email" name="email" required>
-                <label for="instrumento">Instrumento de interesse:</label>
-                <select name="instrumento" id="instrumento required">
-                    <option value="">Selecione um instrumento</option>
-                    <option value="violão">Violão</option>
-                    <option value="guitarra">Guitarra</option>
-                    <option value="teclado">Teclado</option>
-                    <option value="bateria">Bateria</option>
-                </select>
-                <label for="quantidade">Quantidade</label>
-                <input type="number" id="quantidade" name="quantidade" min="1" max="10" required>
-                </fieldset>
-                <button type=submit>Enviar Interesse</button>
-            </form>
+                    <div class="grupo-filtro">
+                        <label for="filtro-ordem">Ordenar por:</label>
+                        <select id="filtro-ordem" name="ordem">
+                            <option value="padrao">Ordem padrão da loja</option>
+                            <option value="menor-preco">Menor preço</option>
+                            <option value="maior-preco">Maior preço</option>
+                        </select>
+                    </div>
+
+                    <div class="grupo-filtro grupo-botao-estado">
+                        <button
+                            type="button"
+                            id="btn-filtro-promocao"
+                            class="btn-estado"
+                            aria-pressed="false"
+                        >
+                            Apenas ofertas da semana
+                        </button>
+                    </div>
+                </div>
+
+                <p id="resumo-catalogo" class="resumo-catalogo" aria-live="polite">
+                    Carregando informações do estoque...
+                </p>
+
+                <div id="grade-catalogo" class="grade-catalogo"></div>
+            </div>
         </section>
-        <h2>Vídeo ilustrativo</h2>
-        <video src="assets/Video.mp4" controls width="640" height="400" preload="auto" poster="assets/marca-de-violao-takamine-por-dentro.webp"></video>
-        <!--Utilizei auto porque achei que é mais prático para o usuário já ter o vídeo disponível parcialmente o mais rápido possível-->
+
+        <section id="especificacoes" class="secao-padrao secao-alternada">
+            <div class="container">
+                <div class="cabecalho-secao">
+                    <h2>Tabela de Garantia, Revisão e Marcas Trabalhadas</h2>
+                    <p>Confira os prazos de garantia de fábrica e o padrão de revisão oferecido em cada linha de instrumentos da loja.</p>
+                </div>
+
+                <div class="tabela-container">
+                    <table class="tabela-loja">
+                        <thead>
+                            <tr>
+                                <th scope="col">Categoria</th>
+                                <th scope="col">Marcas Principais</th>
+                                <th scope="col">Garantia Total</th>
+                                <th scope="col">Revisão Inclusa</th>
+                                <th scope="col">Indicação Principal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Cordas Acústicas</td>
+                                <td>Takamine, Strinberg</td>
+                                <td>12 meses</td>
+                                <td>Ajuste de tensor e altura do rastilho</td>
+                                <td>Estudo diário, voz e violão</td>
+                            </tr>
+                            <tr>
+                                <td>Cordas Elétricas</td>
+                                <td>Tagima, Yamaha</td>
+                                <td>12 meses</td>
+                                <td>Regulagem de oitavas, ponte e parte elétrica</td>
+                                <td>Ensaios, gravações e apresentações</td>
+                            </tr>
+                            <tr>
+                                <td>Teclas e Pianos</td>
+                                <td>Casio, Yamaha</td>
+                                <td>12 meses</td>
+                                <td>Teste de sensibilidade das teclas e fonte</td>
+                                <td>Aulas de teclado, piano erudito e popular</td>
+                            </tr>
+                            <tr>
+                                <td>Percussão e Baterias</td>
+                                <td>Michael</td>
+                                <td>6 meses (peles à parte)</td>
+                                <td>Conferência de ferragens, canoas e pedais</td>
+                                <td>Estúdios caseiros, escolas e igrejas</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="nota-referencia">
+                    Para consultar especificações detalhadas de madeiras e sistemas de pré-amplificação dos violões acústicos, acesse o
+                    <a href="https://www.takamine.com/" target="_blank" rel="noopener noreferrer">site oficial da fabricante Takamine</a>.
+                </p>
+            </div>
+        </section>
+
+        <section id="midia-afinador" class="secao-padrao">
+            <div class="container">
+                <div class="cabecalho-secao">
+                    <h2>Demonstração Sonora e Referência de Afinação</h2>
+                    <p>Assista ao vídeo demonstrativo de acabamento interno, escute uma amostra de timbre acústico e visualize a vibração padrão das cordas do violão.</p>
+                </div>
+
+                <div class="painel-midia-grade">
+                    <div class="bloco-midia">
+                        <h3>Vídeo Demonstrativo e Áudio de Teste</h3>
+
+                        <!-- Estratégia preload="metadata": escolhida para baixar inicialmente apenas os metadados leves (duração e dimensões) sem consumir a franquia de dados do usuário carregando o vídeo completo antes do clique. -->
+                        <video
+                            class="player-video"
+                            controls
+                            preload="metadata"
+                            poster="assets/images/poster-video.jpg"
+                            width="640"
+                            height="360"
+                        >
+                            <source src="assets/media/video-tour.mp4" type="video/mp4">
+                            <source src="assets/media/video-tour.webm" type="video/webm">
+                            <track kind="subtitles" srclang="pt" src="assets/media/legendas.vtt" label="Português">
+                            Seu navegador não possui suporte nativo para reprodução de vídeo HTML5.
+                        </video>
+
+                        <div class="caixa-audio">
+                            <p class="rotulo-audio">Amostra de timbre acústico — Acorde de Mi Maior (E):</p>
+                            <!-- Estratégia preload="none": evita o carregamento automático do áudio secundário até que o visitante decida ouvir a demonstração. -->
+                            <audio class="player-audio" controls preload="none">
+                                <source src="assets/media/audio-demo.mp3" type="audio/mpeg">
+                                <source src="assets/media/audio-demo.ogg" type="audio/ogg">
+                                Seu navegador não suporta reprodução de áudio HTML5.
+                            </audio>
+                        </div>
+                    </div>
+
+                    <div class="bloco-canvas">
+                        <h3>Afinador Visual de Frequências (Violão Padrão)</h3>
+                        <p class="descricao-canvas">
+                            Selecione uma corda abaixo para visualizar no gráfico em tempo real o comportamento da onda sonora correspondente à sua frequência fundamental em Hertz (Hz).
+                        </p>
+
+                        <canvas id="canvas-afinador" class="tela-canvas" width="560" height="200">
+                            Seu navegador não suporta o elemento Canvas 2D para exibir o gráfico de ondas das cordas do violão.
+                        </canvas>
+
+                        <div class="botoes-cordas" role="group" aria-label="Selecionar corda de referência">
+                            <button type="button" class="btn-corda ativo" data-nota="6ª Mi (E2)" data-freq="82.4">6ª E2 (82 Hz)</button>
+                            <button type="button" class="btn-corda" data-nota="5ª Lá (A2)" data-freq="110.0">5ª A2 (110 Hz)</button>
+                            <button type="button" class="btn-corda" data-nota="4ª Ré (D3)" data-freq="146.8">4ª D3 (147 Hz)</button>
+                            <button type="button" class="btn-corda" data-nota="3ª Sol (G3)" data-freq="196.0">3ª G3 (196 Hz)</button>
+                            <button type="button" class="btn-corda" data-nota="2ª Si (B3)" data-freq="246.9">2ª B3 (247 Hz)</button>
+                            <button type="button" class="btn-corda" data-nota="1ª Mi (E4)" data-freq="329.6">1ª E4 (330 Hz)</button>
+                        </div>
+
+                        <div class="rodape-canvas">
+                            <span id="leitura-frequencia" class="leitura-frequencia" aria-live="polite">Corda selecionada: 6ª Mi (E2) — 82.4 Hz</span>
+                            <button type="button" id="btn-pausar-onda" class="btn-secundario btn-pequeno" aria-pressed="false">Pausar animação</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato-encomenda" class="secao-padrao secao-alternada">
+            <div class="container">
+                <div class="cabecalho-secao">
+                    <h2>Formulário de Encomenda e Orçamento</h2>
+                    <p>Preencha os campos abaixo para reservar um instrumento do catálogo ou consultar prazos de encomenda com nossa equipe.</p>
+                </div>
+
+                <form id="form-encomenda" class="form-encomenda">
+                    <fieldset class="grupo-campos">
+                        <legend>Dados do cliente e instrumento desejado</legend>
+
+                        <div class="grade-formulario">
+                            <div class="campo-item">
+                                <label for="nome-cliente">Nome completo: *</label>
+                                <input
+                                    type="text"
+                                    id="nome-cliente"
+                                    name="nomeCliente"
+                                    minlength="3"
+                                    maxlength="80"
+                                    placeholder="Informe seu nome completo"
+                                    required
+                                >
+                            </div>
+
+                            <div class="campo-item">
+                                <label for="email-cliente">E-mail de contato: *</label>
+                                <input
+                                    type="email"
+                                    id="email-cliente"
+                                    name="emailCliente"
+                                    placeholder="exemplo@email.com"
+                                    required
+                                >
+                            </div>
+
+                            <div class="campo-item">
+                                <label for="telefone-cliente">Telefone / WhatsApp (com DDD): *</label>
+                                <input
+                                    type="tel"
+                                    id="telefone-cliente"
+                                    name="telefoneCliente"
+                                    pattern="\(\d{2}\)\s?\d{4,5}-\d{4}"
+                                    placeholder="(11) 99999-0000"
+                                    title="Digite o telefone no formato (DD) 99999-0000"
+                                    required
+                                >
+                                <small class="ajuda-campo">Formato esperado: (11) 98888-7777</small>
+                            </div>
+
+                            <div class="campo-item">
+                                <label for="instrumento-interesse">Instrumento de interesse: *</label>
+                                <select id="instrumento-interesse" name="instrumentoInteresse" required>
+                                    <option value="">Selecione um instrumento</option>
+                                    <option value="Violão Eletroacústico Takamine GD11">Violão Eletroacústico Takamine GD11</option>
+                                    <option value="Guitarra Tagima TG-530 Stratocaster">Guitarra Tagima TG-530 Stratocaster</option>
+                                    <option value="Contrabaixo Yamaha TRBX174">Contrabaixo Yamaha TRBX174</option>
+                                    <option value="Teclado Arranjador Casio CT-S300">Teclado Arranjador Casio CT-S300</option>
+                                    <option value="Piano Digital Yamaha P-45">Piano Digital Yamaha P-45</option>
+                                    <option value="Bateria Acústica Michael Classic Pro">Bateria Acústica Michael Classic Pro</option>
+                                </select>
+                            </div>
+
+                            <div class="campo-item">
+                                <label for="quantidade-item">Quantidade (1 a 10): *</label>
+                                <input
+                                    type="number"
+                                    id="quantidade-item"
+                                    name="quantidadeItem"
+                                    min="1"
+                                    max="10"
+                                    value="1"
+                                    required
+                                >
+                            </div>
+
+                            <div class="campo-item">
+                                <label for="modalidade-pagamento">Preferência de pagamento:</label>
+                                <select id="modalidade-pagamento" name="modalidadePagamento">
+                                    <option value="pix">À vista no PIX (8% de desconto)</option>
+                                    <option value="cartao">Cartão de crédito parcelado</option>
+                                    <option value="boleto">Boleto bancário</option>
+                                </select>
+                            </div>
+
+                            <div class="campo-item campo-largura-total">
+                                <label for="mensagem-adicional">Observações adicionais (opcional):</label>
+                                <textarea
+                                    id="mensagem-adicional"
+                                    name="mensagemAdicional"
+                                    rows="3"
+                                    placeholder="Informe dúvidas sobre acabamento, encordoamento preferido ou prazo de retirada."
+                                ></textarea>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <div class="acoes-formulario">
+                        <button type="submit" class="btn-primario">Enviar solicitação de orçamento</button>
+                        <button type="reset" class="btn-secundario">Limpar formulário</button>
+                    </div>
+
+                    <p id="mensagem-retorno-form" class="retorno-formulario" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
     </main>
-    <footer>
-        <p>Loja de instrumentos musicais - projeto integrado</p>
+
+    <footer class="rodape">
+        <div class="container rodape-grade">
+            <div class="rodape-bloco">
+                <h2 class="titulo-rodape">Acordes &amp; Cordas</h2>
+                <p>Loja acadêmica de instrumentos musicais e acessórios. Atendimento demonstrativo de segunda a sábado, das 9h às 18h.</p>
+            </div>
+
+            <div class="rodape-bloco">
+                <h2 class="titulo-rodape">Identificação Acadêmica</h2>
+                <p>Aluno: Nicolas Crepaldi — RGM: 47590459</p>
+                <p>Curso: Engenharia de Software 2026.2</p>
+                <p class="direitos-autorais">&copy; 2026 Acordes &amp; Cordas. Projeto Integrador de Desenvolvimento Front-end.</p>
+            </div>
+        </div>
     </footer>
+
+    <script src="js/script.js" defer></script>
 </body>
 </html>
