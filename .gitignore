@@ -1,2 +1,12 @@
+# Dependências e variáveis de ambiente
 node_modules/
 .env
+.env.local
+
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs temporários
+*.log
