@@ -1,35 +1,29 @@
-# Acordes & Cordas — Loja de Instrumentos Musicais
+# Acordes & Cordas - Loja de Instrumentos Musicais
 
-O projeto **Acordes & Cordas** é uma página web desenvolvida para uma loja de instrumentos musicais e acessórios voltada tanto a estudantes iniciantes quanto a músicos que tocam em ensaios, bandas e pequenos eventos.
-A aplicação apresenta o catálogo da loja com busca em tempo real, filtros por categoria e ofertas, cálculo automático de valores no PIX e parcelamento, além de tabela de garantias, demonstração em vídeo e áudio, afinador visual de ondas em Canvas 2D e formulário validado para solicitação de orçamentos.
-O objetivo principal do sistema é consolidar na prática os fundamentos de estruturação semântica, estilização responsiva e programação front-end sem dependência de bibliotecas externas.
-
----
+Este projeto consiste no desenvolvimento de um site para uma loja de instrumentos musicais chamada Acordes & Cordas, voltado para estudantes iniciantes e músicos que procuram instrumentos e acessórios.
+A página reúne um catálogo com busca e filtros em tempo real, cálculo de desconto no PIX e parcelamento, tabela de garantias, vídeos e áudio de demonstração, um afinador visual em Canvas 2D e um formulário de orçamento.
+Todo o site foi feito usando apenas HTML, CSS e JavaScript puros, sem bibliotecas ou frameworks externos, aplicando o conteúdo das aulas de desenvolvimento front-end.
 
 ## Tecnologias Utilizadas
 
-- **HTML5 Semântico**: estrutura acessível com `<header>`, `<nav>`, `<main>`, `<section>`, `<fieldset>`, `<table>`, `<video>`, `<audio>` e legendas WebVTT (`<track>`).
-- **CSS3 Moderno (Flexbox & Grid)**: reset dedicado, variáveis CSS (`:root`), tipografia em `rem`, menu responsivo sticky com dropdown, grade fluida com `repeat(auto-fit, minmax(260px, 1fr))` e transições baseadas apenas em `transform` e `opacity`.
-- **JavaScript Puro (ES6+)**: manipulação imutável de dados (`map`, `filter`, `reduce`), funções puras, delegação de eventos (`closest` + `dataset`), controle de estado acessível (`aria-pressed` / `aria-expanded` / `aria-live`) e renderização segura contra XSS (`createElement` + `textContent`).
-- **Canvas 2D**: visualizador animado das frequências fundamentais das seis cordas do violão utilizando `requestAnimationFrame()` e `clearRect()`.
-- **SVG**: logotipo vetorial responsivo inline com `viewBox`, `role="img"` e descrição acessível, além de ícone da aba do navegador.
-
----
+- HTML5 Semântico
+- CSS3 (Flexbox, Grid e variáveis CSS)
+- JavaScript puro (ES6+)
+- Canvas 2D
+- SVG
 
 ## Screenshots da Aplicação
 
 ### Versão Desktop
-![Visualização Desktop da loja Acordes e Cordas](assets/images/screenshots/desktop.png)
+![Tela inicial e catálogo no desktop](assets/images/screenshots/desktop.png)
 
 ### Versão Mobile
-![Visualização Mobile da loja Acordes e Cordas](assets/images/screenshots/mobile.png)
-
----
+![Visualização da página no celular](assets/images/screenshots/mobile.png)
 
 ## Estrutura de Arquivos
 
 ```text
-projeto-integrador-frontend-NicolasCrepaldi-main/
+projeto-integrador-frontend-NicolasCrepaldi/
 ├── index.html
 ├── .gitignore
 ├── README.md
@@ -60,52 +54,38 @@ projeto-integrador-frontend-NicolasCrepaldi-main/
         └── video-tour.webm
 ```
 
----
-
 ## Como Executar
 
-O projeto foi construído inteiramente com HTML, CSS e JavaScript puros, não exigindo instalação de pacotes ou etapas de compilação:
+Como o projeto não usa frameworks nem dependências externas, basta abrir localmente:
 
-1. **Via extensão Live Server no VS Code (recomendado para recursos de legenda WebVTT)**:
-   - Abra a pasta raiz do projeto no Visual Studio Code.
-   - Clique com o botão direito sobre o arquivo `index.html` e selecione **"Open with Live Server"**.
-   - O navegador abrirá automaticamente o endereço local (ex.: `http://127.0.0.1:5500/index.html`).
-
-2. **Execução direta pelo navegador**:
-   - Localize o arquivo `index.html` na pasta raiz do projeto.
-   - Dê um duplo clique sobre o arquivo para abri-lo diretamente no Google Chrome, Microsoft Edge ou Mozilla Firefox.
-
----
+1. **Com Live Server no VS Code (recomendado para carregar as legendas do vídeo):** abra a pasta do projeto no VS Code, clique com o botão direito em `index.html` e escolha **Open with Live Server**.
+2. **Direto no navegador:** clique duas vezes no arquivo `index.html` para abrir no Chrome, Edge ou Firefox.
 
 ## Mapa de Requisitos da Entrega Final
 
-| Aula / Eixo | Requisito Obrigatório | Arquivo | Linha / Função Exata |
+| Aula | Requisito | Arquivo | Onde foi implementado |
 | :--- | :--- | :--- | :--- |
-| **Aulas 01 e 02** | Documento HTML5 válido (`<!DOCTYPE html>`, `lang="pt-BR"`, `charset`, `viewport`, `<title>`) | `index.html` | Linhas 1–11 |
-| **Aula 02** | `<header>` com `<h1>` do nome da loja e `<nav>`, único `<main>` e `<footer>` institucional | `index.html` | Linhas 13–53 (`<header>`), 25 (`<h1>`), 55–377 (`<main>`), 379–393 (`<footer>`) |
-| **Aula 02** | Parágrafo introdutório, 2+ `<section>` com `<h2>` sem pular níveis, `<ul>` (3+ itens), `<table>` (`<thead>`/`<tbody>`), link externo seguro (`target="_blank"` + `rel="noopener noreferrer"`) e `<img>` com `alt` | `index.html` | Linhas 60–62 (`<p>`), 65–70 (`<ul>`), 78–85 (`<img>`), 156–197 (`<table>`), 201 (`<a>` externo) |
-| **Aula 03** | Formulário com `<fieldset>` e `<legend>`, 4+ campos com `<label for>` + `id`, `required` (2+), validação `pattern` e `min`/`max`, botões semânticos `<button>` | `index.html` | Linhas 278–374 (`#form-encomenda`, `pattern` na linha 313, `min`/`max` nas linhas 340–341) |
-| **Aula 04** | Multimídia `<video>` e `<audio>` com `controls`, 2 `<source>` de fallback, `poster`, `<track kind="subtitles">` (3+ blocos em `.vtt`) e comentário sobre `preload` | `index.html` / `assets/media/legendas.vtt` | `index.html` linhas 217–240; `legendas.vtt` linhas 1–16 (4 blocos de tempo) |
-| **Aula 05** | SVG inline responsivo (`viewBox`, `role="img"`, `<title>` e `aria-label`) | `index.html` | Linhas 16–22 |
-| **Aula 05** | Canvas 2D interativo com texto de fallback, `getContext('2d')`, `clearRect()` e `requestAnimationFrame()` | `index.html` / `js/script.js` | `index.html` linhas 249–251; `js/script.js` linhas 529–630 (`inicializarCanvasAfinador` / `desenharOnda`) |
-| **Aula 06** | `reset.css` global com `box-sizing: border-box` e zeragem de margens/espaçamentos | `css/reset.css` | Linhas 2–17 |
-| **Aula 06** | 5+ variáveis em `:root`, todo `font-size` em `rem` (com comentário de acessibilidade), Box Model, classes reutilizáveis, IDs (`#hero`, `#catalogo-instrumentos`), combinador `>` comentado e links LoVe/HAte | `css/style.css` | Linhas 5–26 (`:root`), 28–33 (`rem`), 54–70 (LoVe/HAte), 150 e 508 (combinador `>`), 301 (`#hero`), 408 (`#catalogo-instrumentos`) |
-| **Aulas 07 e 08** | Navbar em Flexbox com `.ativo`, dropdown `:hover` (`position: relative`), `position: sticky` com comentário de stacking context (`z-index`) e botão hambúrguer acessível | `index.html` / `css/style.css` | `index.html` linhas 29–51; `css/style.css` linhas 85–234 e 906–941 |
-| **Aulas 07 e 08** | Grade em CSS Grid `repeat(auto-fit, minmax(260px, 1fr))`, pseudo-classes estruturais (`:first-child`, `:nth-child(even)`, `:last-child`), animações apenas em `transform`/`opacity` (comentário sobre reflow) e responsividade | `css/style.css` | Linhas 241–256 e 484 (`transform`/`opacity`), 471–475 (Grid), 154, 345, 491, 657 (pseudo-classes), 898–965 (`@media`) |
-| **Aula 09** | Cabeçalho estruturado, pseudocódigo, teste de mesa, base `const` com 5+ objetos, `if / else if / else` estrito (`===`), `switch` com `break`/`default`, `for...of` e `while` dinâmico | `js/script.js` | Linhas 1–33 (cabeçalho/teste de mesa), 39–113 (`INSTRUMENTOS`), 141–157 (`while` em `calcularParcelamentoSemJuros`), 160–177 (`if/else if/else` em `classificarDisponibilidadeEstoque`), 180–191 (`switch` em `obterRotuloCategoria`), 194–204 (`for...of` em `contarDestaquesVisiveis`) |
-| **Aulas 10 e 11** | Funções puras e modulares com `return`, parâmetro padrão, formatação BRL e imutabilidade dos dados | `js/script.js` | Linhas 127–132 (`formatarMoedaBRL`), 135–138 (`calcularPrecoPix`), 207–236 (`obterInstrumentosFiltrados`) |
-| **Aula 11** | Uso de `filter`, `map` e `reduce`, criação segura via `createElement` + `textContent` + `replaceChildren` em seção validada e `classList.add()` | `js/script.js` | Linhas 210 (`filter`), 242–331 (`criarCardInstrumento`), 333–376 (`renderizarCatalogo` com `reduce`, `map` e `replaceChildren`) |
-| **Aula 12** | Botão com estado (`aria-pressed` dinâmico e suporte a teclado), delegação de eventos única (`closest('button')` + `dataset`), busca em tempo real (`input`/`change`), resumo `aria-live="polite"` e blindagem contra XSS (zero `innerHTML`) | `js/script.js` | Linhas 382–474 (`inicializarEventosCatalogo`), 419–434 (`aria-pressed`), 437–473 (delegação em `#grade-catalogo`), 356–360 (`#resumo-catalogo`), 636–682 (`inicializarFormularioEncomenda`) |
-
----
+| Aulas 01 e 02 | Estrutura HTML5 válida (`<!DOCTYPE html>`, `lang="pt-BR"`, `charset`, `viewport`, `<title>`) | `index.html` | Linhas 1 a 11 |
+| Aula 02 | `<header>` com `<h1>` e `<nav>`, único `<main>` e `<footer>` | `index.html` | Linhas 13–53, 25 (`<h1>`), 55–377 (`<main>`), 379–393 (`<footer>`) |
+| Aula 02 | Parágrafo introdutório, seções com `<h2>`, lista `<ul>`, tabela `<table>`, link externo seguro e `<img>` com `alt` | `index.html` | Linhas 60–62 (`<p>`), 65–70 (`<ul>`), 78–85 (`<img>`), 156–197 (`<table>`), 201 (`<a>`) |
+| Aula 03 | Formulário com `<fieldset>`, `<legend>`, labels associados, `required`, `pattern` e `min`/`max` | `index.html` | Linhas 278–374 (`#form-encomenda`, `pattern` na linha 313, `min`/`max` nas linhas 340–341) |
+| Aula 04 | `<video>` e `<audio>` com `controls`, 2 `<source>`, `poster`, `<track>` em `.vtt` e comentário sobre `preload` | `index.html` / `assets/media/legendas.vtt` | `index.html` linhas 217–240; `legendas.vtt` linhas 1–16 |
+| Aula 05 | SVG inline com `viewBox`, `role="img"`, `<title>` e `aria-label` | `index.html` | Linhas 16–22 |
+| Aula 05 | Canvas 2D animado com texto de fallback, `clearRect()` e `requestAnimationFrame()` | `index.html` / `js/script.js` | `index.html` linhas 249–251; `js/script.js` linhas 529–630 (`inicializarCanvasAfinador`) |
+| Aula 06 | `reset.css` com `box-sizing: border-box` e reset de margens | `css/reset.css` | Linhas 2–17 |
+| Aula 06 | Variáveis `:root`, fontes em `rem` comentadas, Box Model, classes, IDs, combinador `>` comentado e links LoVe/HAte | `css/style.css` | Linhas 5–26 (`:root`), 28–33 (`rem`), 54–70 (links), 150 e 508 (`>`), 301 (`#hero`), 408 (`#catalogo-instrumentos`) |
+| Aulas 07 e 08 | Navbar Flexbox com `.ativo`, dropdown `:hover`, `position: sticky` comentado e menu hambúrguer | `index.html` / `css/style.css` | `index.html` linhas 29–51; `css/style.css` linhas 85–234 e 906–941 |
+| Aulas 07 e 08 | Grade CSS Grid (`auto-fit, minmax(260px, 1fr)`), pseudo-classes estruturais, transições em `transform`/`opacity` e responsividade | `css/style.css` | Linhas 241–256 e 484 (transições), 471–475 (Grid), 154, 345, 491, 657 (pseudo-classes), 898–965 (`@media`) |
+| Aula 09 | Cabeçalho com pseudocódigo e teste de mesa, array `const`, `if/else if/else` com `===`, `switch`, `for...of` e `while` | `js/script.js` | Linhas 1–33 (comentário/teste de mesa), 39–113 (`INSTRUMENTOS`), 141–204 (estruturas de controle) |
+| Aulas 10 e 11 | Funções puras com `return`, parâmetro padrão, formatação BRL e imutabilidade | `js/script.js` | Linhas 127–138 (`formatarMoedaBRL`, `calcularPrecoPix`) e 207–236 (`obterInstrumentosFiltrados`) |
+| Aula 11 | `filter`, `map`, `reduce`, DOM seguro com `createElement`, `textContent`, `replaceChildren` e `classList.add()` | `js/script.js` | Linhas 210 (`filter`), 242–331 (`criarCardInstrumento`), 333–376 (`renderizarCatalogo`) |
+| Aula 12 | Controle com estado (`aria-pressed`), delegação de eventos (`closest` + `dataset`), busca em tempo real, resumo `aria-live="polite"` e sem `innerHTML` | `js/script.js` | Linhas 382–474 (`inicializarEventosCatalogo`), 356–360 (`#resumo-catalogo`), 636–682 (`inicializarFormularioEncomenda`) |
 
 ## Identificação do Autor
 
-- **Nome do Estudante:** Nicolas Crepaldi
+- **Nome:** Nicolas Crepaldi
 - **RGM:** 47590459
 - **Curso:** Engenharia de Software 2026.2
-
----
 
 ## Relatório de Avaliação por Pares (Peer Review)
 
